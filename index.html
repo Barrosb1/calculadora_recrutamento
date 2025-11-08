@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Notas Recrutamento</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="container-principal">
+        <form id="formulario-recrutamento" onchange="calcularResultado()">
+            
+            <div class="coluna coluna-1">
+                <fieldset class="secao-perguntas">
+                    <legend>7 códigos Q e seus respectivos significados</legend>
+                    <label><input type="radio" name="codigos_q" value="0"> Acertou 1 ou menos</label>
+                    <label><input type="radio" name="codigos_q" value="7"> Acertou 3</label>
+                    <label><input type="radio" name="codigos_q" value="15"> Acertou 5</label>
+                    <label><input type="radio" name="codigos_q" value="20" checked> Acertou todos</label>
+                </fieldset>
+
+                <fieldset class="secao-perguntas">
+                    <legend>Códigos de patrulha:</legend>
+                    <label><input type="radio" name="codigos_patrulha" value="0"> Acertou 1 ou menos</label>
+                    <label><input type="radio" name="codigos_patrulha" value="7"> Acertou 3</label>
+                    <label><input type="radio" name="codigos_patrulha" value="15"> Acertou 5</label>
+                    <label><input type="radio" name="codigos_patrulha" value="20" checked> Acertou todos</label>
+                </fieldset>
+
+                <fieldset class="secao-perguntas">
+                    <legend>Função do P1, P2, P3 e P4 na viatura:</legend>
+                    <label><input type="radio" name="funcao_p" value="0"> Não sabe</label>
+                    <label><input type="radio" name="funcao_p" value="8"> Resposta média</label>
+                    <label><input type="radio" name="funcao_p" value="15" checked> Acertou todas</label>
+                </fieldset>
+                
+                <fieldset class="secao-perguntas">
+                    <legend>Revista em Semi Oposto:</legend>
+                    <label><input type="radio" name="revista" value="0"> Não sabe</label>
+                    <label><input type="radio" name="revista" value="8"> Resposta aproximada</label>
+                    <label><input type="radio" name="revista" value="15" checked> Respondeu corretamente</label>
+                </fieldset>
+                
+            </div>
+
+            <div class="coluna coluna-2">
+                 <fieldset class="secao-perguntas">
+                    <legend>Modulação de Q:</legend>
+                    <label><input type="radio" name="modulacao_q" value="0"> Péssima</label>
+                    <label><input type="radio" name="modulacao_q" value="10"> Ruim</label>
+                    <label><input type="radio" name="modulacao_q" value="15"> Média</label>
+                    <label><input type="radio" name="modulacao_q" value="25" checked> Perfeita</label>
+                </fieldset>
+
+                <fieldset class="secao-perguntas">
+                    <legend>Comportamento:</legend>
+                    <label><input type="radio" name="comportamento" value="0"> Péssimo</label>
+                    <label><input type="radio" name="comportamento" value="10"> Médio</label>
+                    <label><input type="radio" name="comportamento" value="25" checked> Excelente</label>
+                </fieldset>
+                
+                <fieldset class="secao-perguntas">
+                    <legend>CÓDIGOS:</legend>
+                    <textarea name="codigos_texto" placeholder="Observações sobre códigos..."></textarea>
+                </fieldset>
+            </div>
+
+            <div class="coluna coluna-3 calculadora-resultado">
+                <h3>CALCULADORA NOTAS RECRUTAMENTO</h3>
+                
+                <div class="campo-resultado">
+                    <label for="nota-pontos">Nota:</label>
+                    <div class="input-inline">
+                        <input type="text" id="nota-pontos" value="0" readonly>
+                        <span>Pontos</span>
+                    </div>
+                </div>
+
+                <div class="campo-resultado">
+                    <label for="status">Status:</label>
+                    <input type="text" id="status" value="Aguardando" readonly>
+                </div>
+                
+                <div class="campo-resultado">
+                    <label for="idade-farda">Idade em Farda:</label>
+                    <input type="number" id="idade-farda" value="15" min="0">
+                </div>
+                
+                <div class="botoes-acao">
+                    <button type="button" onclick="limparFormulario()">LIMPAR</button>
+                    <button type="button" onclick="calcularResultado()">RECALCULAR</button> 
+                </div>
+
+                <div class="campo-resultado recrutador-campo">
+                    <label for="recrutador">Recrutador(a):</label>
+                    <input type="text" id="recrutador" value="Genilso Q." placeholder="Seu Nome Q." required>
+                </div>
+
+                <div class="resultado-final">
+                    <h4>RESULTADO:</h4>
+                    <p>Nome e Apelido: <input type="text" id="nome-candidato" value="Roberta Matildes Q. 90"></p>
+                    <p>Passaporte: <input type="text" id="passaporte-candidato" value="4039"></p>
+                    <p>Data: <input type="text" id="data-recrutamento" value=""></p>
+                    <p>Status: <input type="text" id="status-final" value="Aguardando" readonly></p>
+                    <button type="button" onclick="copiarResultado()">Copiar</button>
+                </div>
+
+                <div class="observacoes">
+                    <p>♦ **Pontuação:** Acima de **100 pontos** para aprovação</p>
+                </div>
+            </div>
+
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
